@@ -56,11 +56,15 @@ app.use((err, req, res, next) => {
 });
 
 // Start Express Server
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`=============================================================`);
   console.log(`🚀 UPI Admin Backend Mock Server is running on port ${PORT}`);
   console.log(`🌐 Base URL: http://localhost:${PORT}`);
   console.log(`=============================================================`);
+
+  // Automatically execute database schema migration & seeding checks
+  const autoMigrate = require('./database/auto_migrate');
+  await autoMigrate();
 
   // Start the background transaction simulator
   simulator.start();
